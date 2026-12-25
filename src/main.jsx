@@ -13,15 +13,3 @@ createRoot(document.getElementById('root')).render(
     <App />
   </StrictMode>,
 );
-
-// Optional PWA support: the library can be added to an iPhone Home Screen and
-// previously loaded stories keep working offline. Registration only happens in
-// production builds, and the scope follows the /storybooks/ base path.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    const swUrl = `${import.meta.env.BASE_URL}sw.js`;
-    navigator.serviceWorker.register(swUrl, { scope: import.meta.env.BASE_URL }).catch(() => {
-      // Offline support is a progressive enhancement; ignore registration errors.
-    });
-  });
-}

@@ -1,5 +1,7 @@
 import { christmasStoryData } from '../stories/christmas/story.js';
 
+const base = import.meta.env.BASE_URL;
+
 export const stories = [
   {
     id: "christmas-adventure",
@@ -9,7 +11,7 @@ export const stories = [
     description: "Join Benny the bear cub, Ruby the fox, Ollie the owl, and Snowball the bunny on a magical snowy Christmas Eve adventure!",
     readingTime: "3",
     sceneCount: 10,
-    cover: "./assets/covers/christmas-adventure.webp",
+    cover: `${base}assets/covers/christmas-adventure.webp`,
     available: true,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
@@ -23,7 +25,7 @@ export const stories = [
     description: "Explore a lush prehistoric jungle with friendly little dinosaurs and discover big prehistoric fun!",
     readingTime: "3",
     sceneCount: 8,
-    cover: "./assets/covers/dinosaur-adventure.webp",
+    cover: `${base}assets/covers/dinosaur-adventure.webp`,
     available: false,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
@@ -36,7 +38,7 @@ export const stories = [
     description: "Dive into a sparkling coral reef with friendly sea turtles and smiling whales.",
     readingTime: "3",
     sceneCount: 8,
-    cover: "./assets/covers/under-the-sea.webp",
+    cover: `${base}assets/covers/under-the-sea.webp`,
     available: false,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
@@ -49,7 +51,7 @@ export const stories = [
     description: "Meet fluffy sheep, playful piglets, and curious calves in a warm sunny farmyard.",
     readingTime: "3",
     sceneCount: 8,
-    cover: "./assets/covers/farm-friends.webp",
+    cover: `${base}assets/covers/farm-friends.webp`,
     available: false,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
@@ -62,7 +64,7 @@ export const stories = [
     description: "Journey across the golden savanna with cheerful giraffes and friendly elephants.",
     readingTime: "3",
     sceneCount: 8,
-    cover: "./assets/covers/safari-adventure.webp",
+    cover: `${base}assets/covers/safari-adventure.webp`,
     available: false,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
@@ -75,7 +77,7 @@ export const stories = [
     description: "Settle in for a cozy sleep under the starry night sky with gentle lullabies and glowing fireflies.",
     readingTime: "3",
     sceneCount: 8,
-    cover: "./assets/covers/bedtime-stories.webp",
+    cover: `${base}assets/covers/bedtime-stories.webp`,
     available: false,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
