@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { storyHref } from '../hooks/useHashRoute.js';
 import { useReveal } from '../hooks/useReveal.js';
 import { useSound } from '../sound/SoundContext.jsx';
+import BookCoverIllustration from './BookCoverIllustration.jsx';
 import {
   ArrowRightIcon,
   ClockIcon,
@@ -138,16 +139,7 @@ function FeaturedBook({ story }) {
         </span>
 
         <span className="featured-book__cover">
-          <img
-            className="featured-book__img"
-            src={story.cover}
-            alt=""
-            width="864"
-            height="1152"
-            fetchPriority="high"
-            decoding="async"
-            draggable="false"
-          />
+          <BookCoverIllustration storyId={story.id} />
           <span className="featured-book__shade" aria-hidden="true" />
           <span className="featured-book__ribbon" aria-hidden="true" />
           <span className="featured-book__status">

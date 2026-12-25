@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useReveal } from '../hooks/useReveal.js';
+import BookCoverIllustration from './BookCoverIllustration.jsx';
 import { ClockIcon, SparkleIcon } from './Icons.jsx';
 
 export default function StorybookCard({ story, index, onComingSoon }) {
@@ -39,16 +40,7 @@ export default function StorybookCard({ story, index, onComingSoon }) {
         aria-label={`${story.title}. Coming soon. ${story.description} Estimated reading time ${story.readingTime} minutes.`}
       >
         <span className="book-card__cover">
-          <img
-            className="book-card__img"
-            src={story.cover}
-            alt=""
-            width="864"
-            height="1152"
-            loading="lazy"
-            decoding="async"
-            draggable="false"
-          />
+          <BookCoverIllustration storyId={story.id} />
           <span className="book-card__shade" aria-hidden="true" />
           <span className="book-card__status">
             <SparkleIcon size={12} />
