@@ -9,6 +9,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useSound } from '../sound/SoundContext.jsx';
 import { StarIcon } from './Icons.jsx';
 import MagicLights from './MagicLights.jsx';
+import SceneIllustration from './SceneIllustration.jsx';
 import Snowfall from './Snowfall.jsx';
 
 const TONE_COLORS = {
@@ -355,41 +356,7 @@ export default function StoryScene({
               }}
             >
               <div className="art-plane__motion" ref={motionRef}>
-                <img
-                  className="art-plane__img"
-                  src={scene.image}
-                  alt={scene.alt}
-                  width="864"
-                  height="1536"
-                  loading={eager ? 'eager' : 'lazy'}
-                  fetchPriority={eager ? 'high' : 'auto'}
-                  decoding="async"
-                  draggable="false"
-                  onError={() => setImgFailed(true)}
-                />
-                {imgFailed && (
-                  <div className="art-plane__fallback" style={{
-                    position: 'absolute',
-                    inset: 0,
-                    background: 'linear-gradient(180deg, #0a1530 0%, #162c5c 40%, #1f3a6d 70%, #0a1530 100%)',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '32px',
-                    textAlign: 'center',
-                    color: '#fff7e9',
-                    zIndex: 3
-                  }}>
-                    <div style={{ fontSize: '46px', marginBottom: '14px' }}>🎄</div>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: '#f6c453', marginBottom: '10px' }}>
-                      {scene.title}
-                    </h3>
-                    <p style={{ fontFamily: 'var(--font-body)', fontSize: '17px', maxWidth: '300px', lineHeight: 1.5, opacity: 0.9 }}>
-                      {scene.text}
-                    </p>
-                  </div>
-                )}
+                <SceneIllustration sceneNumber={scene.number} title={scene.title} />
                 <div className="art-plane__tone" aria-hidden="true" />
 
                 <button
