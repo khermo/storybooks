@@ -1,3 +1,5 @@
+import { christmasStoryData } from '../stories/christmas/story.js';
+
 export const stories = [
   {
     id: "christmas-adventure",
@@ -11,6 +13,7 @@ export const stories = [
     available: true,
     author: "My Little Storybooks",
     ages: "Ages 1–4",
+    storyData: christmasStoryData,
   },
   {
     id: "dinosaur-adventure",
