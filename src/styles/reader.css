@@ -5,6 +5,8 @@
 .reader {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
   background: #08122b;
   color: var(--cream);
   -webkit-overflow-scrolling: touch;
@@ -138,6 +140,7 @@
   width: 100%;
   height: 100vh;
   height: 100svh;
+  height: 100dvh;
   min-height: 560px;
   overflow: hidden;
   background: #0a1530;
