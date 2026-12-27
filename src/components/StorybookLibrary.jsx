@@ -151,7 +151,9 @@ function FeaturedBook({ story }) {
             {story.readingTime} min
           </span>
           <span className="featured-book__cover-text">
-            <span className="featured-book__series">A Benny &amp; Friends story</span>
+            <span className="featured-book__series">
+              {story.series || 'A Benny & Friends story'}
+            </span>
             <span className="featured-book__title" id="featured-story-title">
               {story.shortTitle}
             </span>
@@ -192,10 +194,11 @@ export default function StorybookLibrary({ stories }) {
     () => stories.find((story) => story.available) ?? stories[0],
     [stories],
   );
-  const upcoming = useMemo(
+  const moreStories = useMemo(
     () => stories.filter((story) => story.id !== featured.id),
     [stories, featured],
   );
+  const hasMoreAvailable = moreStories.some((story) => story.available);
 
   const handleComingSoon = useCallback(
     (story) => {
@@ -244,11 +247,17 @@ export default function StorybookLibrary({ stories }) {
             <span className="shelf__ornament" aria-hidden="true">
               <StarIcon size={13} />
             </span>
-            <h2 id="shelf-title">More storybooks on the way</h2>
-            <p>New adventures are being lovingly illustrated.</p>
+            <h2 id="shelf-title">
+              {hasMoreAvailable ? 'More stories to explore' : 'More storybooks on the way'}
+            </h2>
+            <p>
+              {hasMoreAvailable
+                ? 'Open another adventure, or peek at what is coming soon.'
+                : 'New adventures are being lovingly illustrated.'}
+            </p>
           </div>
           <ul className="shelf__grid">
-            {upcoming.map((story, index) => (
+            {moreStories.map((story, index) => (
               <StorybookCard
                 key={story.id}
                 story={story}

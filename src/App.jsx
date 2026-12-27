@@ -2,14 +2,16 @@ import { useEffect } from 'react';
 import StorybookLibrary from './components/StorybookLibrary.jsx';
 import StorybookReader from './components/StorybookReader.jsx';
 import { getStoryById, storyRegistry } from './data/storyRegistry.js';
-import { christmasStoryData } from './stories/christmas/story.js';
 import { useHashRoute } from './hooks/useHashRoute.js';
 import { SoundProvider } from './sound/SoundContext.jsx';
 
 export default function App() {
   const route = useHashRoute();
   const requestedStory = route.name === 'story' ? getStoryById(route.storyId) : null;
-  const activeStory = requestedStory?.available ? { ...requestedStory, ...christmasStoryData } : null;
+  const activeStory =
+    requestedStory?.available && requestedStory.storyData
+      ? { ...requestedStory, ...requestedStory.storyData }
+      : null;
 
   // A refreshed deep link, unknown title, or coming-soon URL always lands
   // safely on the library instead of a 404 page.

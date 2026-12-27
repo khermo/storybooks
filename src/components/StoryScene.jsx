@@ -16,6 +16,7 @@ const TONE_COLORS = {
   gold: ['#fff6c7', '#ffd166', '#ffb347', '#ffffff', '#ffe09a'],
   snow: ['#ffffff', '#d6ecff', '#fff0b8', '#b9ddff', '#ffffff'],
   berry: ['#ffd166', '#ff9a8a', '#8fe0a8', '#fff2c7', '#ffffff'],
+  leaf: ['#fff6c7', '#ffe27a', '#a8e684', '#8fe0c0', '#ffffff'],
 };
 
 const REACTIONS = {
@@ -92,6 +93,7 @@ function makeParticles(count, tone) {
 
 export default function StoryScene({
   scene,
+  story = {},
   index,
   total,
   registerScene,
@@ -236,7 +238,7 @@ export default function StoryScene({
       setFeedback({
         key: feedbackKeyRef.current,
         text,
-        left: clamp(item.x, 15, 85),
+        left: clamp(item.x + (item.w || 0) / 2, 28, 72),
         top: clamp(top, 3, 97),
         place,
       });
@@ -314,8 +316,8 @@ export default function StoryScene({
           feedbackKeyRef.current += 1;
           setFeedback({
             key: feedbackKeyRef.current,
-            text: 'Twinkle!',
-            left: clamp(x, 15, 85),
+            text: story.backgroundFeedback || 'Twinkle!',
+            left: clamp(x, 20, 80),
             top: clamp(y + 4, 5, 95),
             place: 'below',
           });
@@ -323,14 +325,19 @@ export default function StoryScene({
         }
         return;
       }
-      spawnBurst(x, y, { count: 9, tone: 'snow' });
+      spawnBurst(x, y, { count: 9, tone: story.backgroundTone || 'snow' });
     },
-    [later, play, reducedMotion, spawnBurst],
+    [later, play, reducedMotion, spawnBurst, story.backgroundFeedback, story.backgroundTone],
   );
 
   const snowCount = scene.snow?.count ?? 16;
   const snowSeed = scene.snow?.seed ?? index + 11;
   const sceneStyle = scene.tint ? { '--scene-tint': scene.tint } : undefined;
+  const opening = story.opening || {
+    kicker: 'A Christmas story',
+    lead: 'The Little Bear’s',
+    em: 'Christmas Adventure',
+  };
 
   return (
     <section
@@ -356,14 +363,18 @@ export default function StoryScene({
               }}
             >
               <div className="art-plane__motion" ref={motionRef}>
-                <SceneIllustration sceneNumber={scene.number} title={scene.title} />
+                <SceneIllustration
+                  storyId={story.id}
+                  sceneNumber={scene.number}
+                  title={scene.title}
+                />
                 <div className="art-plane__tone" aria-hidden="true" />
 
                 <button
                   type="button"
                   className="snow-tap"
                   tabIndex={-1}
-                  aria-label="Make sparkles in the snow"
+                  aria-label={story.backgroundTapLabel || 'Make sparkles in the snow'}
                   onClick={handleSnowTap}
                 />
 
@@ -441,14 +452,14 @@ export default function StoryScene({
 
           {scene.opening && (
             <div className="scene__story-title">
-              <span className="scene__story-kicker">A Christmas story</span>
+              <span className="scene__story-kicker">{opening.kicker}</span>
               <span className="scene__story-name">
-                The Little Bear’s <em>Christmas Adventure</em>
+                {opening.lead} <em>{opening.em}</em>
               </span>
             </div>
           )}
 
-          <Snowfall count={snowCount} seed={snowSeed} />
+          {scene.snow && <Snowfall count={snowCount} seed={snowSeed} />}
         </div>
 
         <div className="scene__page">

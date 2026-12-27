@@ -719,6 +719,7 @@
   background: none;
   color: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
   -webkit-user-select: none;
   user-select: none;
@@ -827,6 +828,24 @@
 
 .book-card__status svg {
   color: var(--gold-light);
+}
+
+.book-card__status--ready {
+  border-color: rgba(255, 244, 214, 0.85);
+  background: linear-gradient(180deg, #ffd978 0%, #f3ad3b 100%);
+  color: #41230a;
+  box-shadow: 0 4px 12px rgba(7, 15, 36, 0.42);
+}
+
+.book-card__status--ready svg {
+  color: #7a4510;
+}
+
+.book-card--available .book-card__cover {
+  box-shadow:
+    0 20px 32px -14px rgba(1, 6, 20, 0.82),
+    0 7px 13px rgba(1, 6, 20, 0.4),
+    0 0 0 2px rgba(255, 214, 125, 0.42);
 }
 
 .book-card__cover-title {

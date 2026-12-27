@@ -120,6 +120,7 @@ export default function StorybookReader({ story }) {
           <StoryScene
             key={scene.id}
             scene={scene}
+            story={story}
             index={index}
             total={total}
             registerScene={registerScene}
@@ -137,7 +138,8 @@ export default function StorybookReader({ story }) {
             <p className="story-end__kicker">You finished the story!</p>
             <h2 id="story-end-title">The End</h2>
             <p className="story-end__text">
-              Thanks for reading with Benny, Ruby, Ollie, Snowball, and Santa.
+              {story.endingText ||
+                'Thanks for reading with Benny, Ruby, Ollie, Snowball, and Santa.'}
             </p>
             <div className="story-end__actions">
               <button

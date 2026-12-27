@@ -3,6 +3,15 @@ const base = import.meta.env.BASE_URL;
 export const christmasStoryData = {
   id: "christmas-adventure",
   title: "The Little Bear's Christmas Adventure",
+  opening: {
+    kicker: "A Christmas story",
+    lead: "The Little Bear’s",
+    em: "Christmas Adventure",
+  },
+  backgroundTapLabel: "Make sparkles in the snow",
+  backgroundFeedback: "Twinkle!",
+  backgroundTone: "snow",
+  endingText: "Thanks for reading with Benny, Ruby, Ollie, Snowball, and Santa.",
   scenes: [
     {
       id: "scene-1",

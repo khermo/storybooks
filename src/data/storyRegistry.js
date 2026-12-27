@@ -1,4 +1,5 @@
 import { christmasStoryData } from '../stories/christmas/story.js';
+import { dinosaurStoryData } from '../stories/dinosaur/story.js';
 
 const base = import.meta.env.BASE_URL;
 
@@ -13,6 +14,7 @@ export const stories = [
     sceneCount: 10,
     cover: `${base}assets/covers/christmas-adventure.webp`,
     available: true,
+    series: "A Benny & Friends story",
     author: "My Little Storybooks",
     ages: "Ages 1–4",
     storyData: christmasStoryData,
@@ -22,13 +24,15 @@ export const stories = [
     title: "Dinosaur Adventure",
     shortTitle: "Dinosaur Adventure",
     fullTitle: "The Little Dinosaur's Big Discovery",
-    description: "Explore a lush prehistoric jungle with friendly little dinosaurs and discover big prehistoric fun!",
+    description: "Join Rory, Trixie, Pip, Spike, and baby Sprout on a big prehistoric adventure full of friendly dinosaurs!",
     readingTime: "3",
     sceneCount: 8,
     cover: `${base}assets/covers/dinosaur-adventure.webp`,
-    available: false,
+    available: true,
+    series: "A Rory & Friends story",
     author: "My Little Storybooks",
     ages: "Ages 1–4",
+    storyData: dinosaurStoryData,
   },
   {
     id: "under-the-sea",

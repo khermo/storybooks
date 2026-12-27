@@ -1,6 +1,8 @@
 import { useRef } from 'react';
+import { storyHref } from '../hooks/useHashRoute.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { useReveal } from '../hooks/useReveal.js';
+import { useSound } from '../sound/SoundContext.jsx';
 import BookCoverIllustration from './BookCoverIllustration.jsx';
 import { ClockIcon, SparkleIcon } from './Icons.jsx';
 
@@ -8,7 +10,9 @@ export default function StorybookCard({ story, index, onComingSoon }) {
   const cardRef = useRef(null);
   const revealRef = useReveal();
   const reducedMotion = useReducedMotion();
+  const { play } = useSound();
   const tilt = [-1.4, 1.2, -0.8, 1.4, -1.1][index % 5];
+  const available = Boolean(story.available);
 
   const handleClick = () => {
     const card = cardRef.current;
@@ -23,8 +27,19 @@ export default function StorybookCard({ story, index, onComingSoon }) {
         { duration: 620, easing: 'cubic-bezier(.3,1.4,.5,1)' },
       );
     }
-    onComingSoon?.(story);
+    if (available) {
+      play('open');
+    } else {
+      onComingSoon?.(story);
+    }
   };
+
+  const label = available
+    ? `Open ${story.title}: ${story.fullTitle}. Available now. About ${story.readingTime} minutes.`
+    : `${story.title}. Coming soon. ${story.description} Estimated reading time ${story.readingTime} minutes.`;
+
+  const Tag = available ? 'a' : 'button';
+  const tagProps = available ? { href: storyHref(story.id) } : { type: 'button' };
 
   return (
     <li
@@ -32,19 +47,23 @@ export default function StorybookCard({ story, index, onComingSoon }) {
       className="shelf__item reveal"
       style={{ '--tilt': `${tilt}deg`, '--stagger': index }}
     >
-      <button
-        type="button"
-        className="book-card"
+      <Tag
+        {...tagProps}
+        className={`book-card ${available ? 'book-card--available' : ''}`.trim()}
         ref={cardRef}
         onClick={handleClick}
-        aria-label={`${story.title}. Coming soon. ${story.description} Estimated reading time ${story.readingTime} minutes.`}
+        aria-label={label}
       >
         <span className="book-card__cover">
           <BookCoverIllustration storyId={story.id} />
           <span className="book-card__shade" aria-hidden="true" />
-          <span className="book-card__status">
+          <span
+            className={`book-card__status ${
+              available ? 'book-card__status--ready' : ''
+            }`.trim()}
+          >
             <SparkleIcon size={12} />
-            Coming soon
+            {available ? 'Read now' : 'Coming soon'}
           </span>
           <span className="book-card__cover-title">{story.shortTitle}</span>
         </span>
@@ -57,7 +76,7 @@ export default function StorybookCard({ story, index, onComingSoon }) {
             Ages 1–4
           </span>
         </span>
-      </button>
+      </Tag>
     </li>
   );
 }

@@ -177,6 +177,47 @@ const RECIPES = {
       tone(ctx, { freq, start: i * 0.07, dur: 0.95, type: 'sine', gain: 0.045, attack: 0.16 });
     });
   },
+  dino(ctx) {
+    // A gentle little "rawr" with a friendly wobble.
+    tone(ctx, { freq: 300, to: 392, dur: 0.16, type: 'triangle', gain: 0.075, vibrato: { rate: 16, depth: 12 } });
+    tone(ctx, { freq: 392, to: 255, start: 0.15, dur: 0.3, type: 'triangle', gain: 0.07, vibrato: { rate: 14, depth: 9 } });
+    noise(ctx, { start: 0.02, dur: 0.2, gain: 0.012, freq: 900, q: 0.8 });
+  },
+  trixie(ctx) {
+    // A honky triceratops hello.
+    tone(ctx, { freq: 208, to: 262, dur: 0.18, type: 'triangle', gain: 0.08, filter: { type: 'lowpass', freq: 900, q: 0.8 } });
+    tone(ctx, { freq: 262, to: 196, start: 0.16, dur: 0.28, type: 'triangle', gain: 0.075, filter: { type: 'lowpass', freq: 900, q: 0.8 } });
+  },
+  pip(ctx) {
+    // A bright pterodactyl chirp.
+    tone(ctx, { freq: 880, to: 1318.5, dur: 0.14, type: 'sine', gain: 0.05 });
+    tone(ctx, { freq: 1318.5, to: 1046.5, start: 0.12, dur: 0.22, type: 'sine', gain: 0.045 });
+    noise(ctx, { start: 0, dur: 0.2, gain: 0.014, freq: 3200, q: 0.8 });
+  },
+  sprout(ctx) {
+    // Tiny happy peeps for the baby dinosaur.
+    tone(ctx, { freq: 880, to: 1174.66, dur: 0.12, type: 'sine', gain: 0.055 });
+    tone(ctx, { freq: 1046.5, to: 1318.5, start: 0.14, dur: 0.14, type: 'sine', gain: 0.05 });
+    tone(ctx, { freq: 1318.5, start: 0.3, dur: 0.26, type: 'triangle', gain: 0.035 });
+  },
+  stomp(ctx) {
+    // A soft, friendly footstep.
+    tone(ctx, { freq: 120, to: 48, dur: 0.28, type: 'sine', gain: 0.13 });
+    noise(ctx, { dur: 0.14, gain: 0.038, freq: 260, q: 0.7, type: 'lowpass' });
+  },
+  volcano(ctx) {
+    // A sleepy rumble followed by a puff of steam.
+    noise(ctx, { dur: 0.8, gain: 0.05, freq: 190, q: 0.6, type: 'lowpass' });
+    tone(ctx, { freq: 72, to: 52, dur: 0.7, type: 'sine', gain: 0.075, attack: 0.08 });
+    noise(ctx, { start: 0.16, dur: 0.5, gain: 0.022, freq: 1400, q: 0.7 });
+  },
+  egg(ctx) {
+    // Tap, tap on a wobbling eggshell.
+    noise(ctx, { dur: 0.06, gain: 0.04, freq: 1800, q: 1.2 });
+    tone(ctx, { freq: 520, to: 380, dur: 0.1, type: 'triangle', gain: 0.06 });
+    noise(ctx, { start: 0.14, dur: 0.06, gain: 0.035, freq: 1500, q: 1.2 });
+    tone(ctx, { freq: 460, to: 340, start: 0.14, dur: 0.1, type: 'triangle', gain: 0.05 });
+  },
   soft(ctx) {
     tone(ctx, { freq: 392, dur: 0.24, type: 'sine', gain: 0.06 });
   },
