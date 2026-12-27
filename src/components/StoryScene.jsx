@@ -393,9 +393,7 @@ export default function StoryScene({
                     }}
                     onClick={() => handleInteraction(item)}
                     aria-label={item.label}
-                  >
-                    <span className="hotspot__ring" aria-hidden="true" />
-                  </button>
+                  />
                 ))}
 
                 {feedback && (
