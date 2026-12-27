@@ -138,23 +138,27 @@
 .scene {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
-  height: 100dvh;
-  min-height: 560px;
+  min-height: 100vh;
+  min-height: 100svh;
   overflow: hidden;
   background: #0a1530;
   isolation: isolate;
 }
 
 .scene__spread {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .scene__art {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 9 / 16;
   overflow: hidden;
   background: #0b1836;
 }
@@ -537,19 +541,18 @@
 /* ---------- Caption card ---------- */
 
 .scene__page {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
   z-index: 10;
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
   align-items: center;
   padding:
-    0
+    14px
     calc(16px + var(--safe-right))
-    calc(var(--safe-bottom) + 20px)
+    calc(var(--safe-bottom) + 24px)
     calc(16px + var(--safe-left));
+  background: linear-gradient(180deg, #0a1530 0%, #08122b 100%);
   pointer-events: none;
 }
 
@@ -825,6 +828,11 @@
    ========================================================= */
 
 @media (min-width: 700px) and (orientation: portrait) {
+  .scene__spread {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
   .caption {
     max-width: 600px;
     padding: 21px 34px 18px;
@@ -921,6 +929,7 @@
     inset: auto;
     width: 100%;
     height: 100%;
+    aspect-ratio: auto;
   }
 
   .scene__art-shade {
